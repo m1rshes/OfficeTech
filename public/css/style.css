@@ -1,0 +1,1079 @@
+/* ==========================================================
+   Общие стили. Mobile-first: базовые правила для телефона,
+   дополнения для планшета и компьютера через @media
+   ========================================================== */
+
+:root {
+    --color-primary: #1a3c6e;
+    --color-accent: #2d7dd2;
+    --color-success: #137333;
+    --color-error: #b00020;
+    --color-warning: #b26a00;
+    --color-bg: #f4f6fa;
+    --color-text: #222;
+    --color-border: #c5cbd6;
+    --radius: 6px;
+    --gap: 16px;
+}
+
+/* Чтобы padding не ломал ширину элементов */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* Селектор тега */
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--color-text);
+    background: var(--color-bg);
+}
+
+/* Селектор класса: основной контейнер, на телефоне почти на всю ширину */
+.container {
+    width: 100%;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 16px;
+}
+
+/* Селектор id */
+#page-title {
+    color: var(--color-primary);
+    border-bottom: 2px solid var(--color-accent);
+    padding-bottom: 8px;
+    font-size: 1.5rem;
+    line-height: 1.3;
+}
+
+/* Потомок: форма внутри контейнера */
+.container form {
+    background: #fff;
+    padding: 16px;
+    border-radius: var(--radius);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* Потомок-ребёнок: подписи полей, только прямые p > label */
+.container form > p > label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+/* Атрибутный селектор: все текстовые поля и пароли */
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+    display: block;
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    font-size: 16px; /* 16px не даёт iOS масштабировать страницу при фокусе */
+    background: #fff;
+}
+
+/* Псевдокласс: подсветка поля в фокусе */
+input:focus {
+    outline: none;
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px rgba(45, 125, 210, 0.2);
+}
+
+/* Кнопка, псевдоклассы hover и focus-visible */
+button[type="submit"] {
+    width: 100%;
+    background: var(--color-primary);
+    color: #fff;
+    border: none;
+    padding: 12px 24px;
+    border-radius: var(--radius);
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+button[type="submit"]:hover {
+    background: var(--color-accent);
+}
+
+button[type="submit"]:focus-visible {
+    outline: 3px solid rgba(45, 125, 210, 0.4);
+    outline-offset: 2px;
+}
+
+/* Сообщения */
+.error   { color: var(--color-error); }
+.success { color: var(--color-success); }
+
+.success::before {
+    content: "✔ ";
+}
+
+/* Список ошибок */
+ul.error {
+    padding-left: 20px;
+    margin: 0 0 16px;
+}
+
+ul.error li {
+    margin-bottom: 4px;
+}
+
+/* Изображения никогда не выходят за контейнер */
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Таблицы: на телефоне прокручиваются по горизонтали внутри своего блока */
+.table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+table {
+    width: 100%;
+    min-width: 480px; /* ниже этой ширины появится прокрутка внутри .table-wrap */
+    border-collapse: collapse;
+    background: #fff;
+}
+
+th, td {
+    padding: 8px 10px;
+    border-bottom: 1px solid #e1e5ec;
+    text-align: left;
+    font-size: 14px;
+}
+
+th {
+    background: #eef2f8;
+    color: var(--color-primary);
+}
+
+/* Анимация появления сообщений */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-6px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.success,
+.error {
+    animation: fadeIn 0.4s ease-out;
+}
+
+/* Небольшой планшет и больше */
+@media (min-width: 600px) {
+    .container {
+        padding: 24px;
+    }
+
+    #page-title {
+        font-size: 1.75rem;
+    }
+
+    .container form {
+        padding: 24px;
+    }
+
+    /* Поля не растягиваются на всю ширину, остаются читаемыми */
+    input[type="text"],
+    input[type="email"],
+    input[type="password"] {
+        max-width: 420px;
+    }
+
+    button[type="submit"] {
+        width: auto;
+        min-width: 220px;
+    }
+
+    table {
+        min-width: 0;
+    }
+
+    th, td {
+        font-size: 15px;
+    }
+}
+
+/* Компьютер */
+@media (min-width: 900px) {
+    .container {
+        padding: 32px;
+    }
+
+    #page-title {
+        font-size: 2rem;
+    }
+
+    .container form {
+        padding: 32px;
+    }
+}
+
+/* Очень маленькие экраны (старые телефоны) */
+@media (max-width: 360px) {
+    body {
+        font-size: 15px;
+    }
+
+    #page-title {
+        font-size: 1.3rem;
+    }
+
+    .container {
+        padding: 12px;
+    }
+
+    .container form {
+        padding: 12px;
+    }
+}
+
+/* Учёт настройки «уменьшить движение» */
+@media (prefers-reduced-motion: reduce) {
+    .success,
+    .error {
+        animation: none;
+    }
+    button[type="submit"] {
+        transition: none;
+    }
+}
+
+/* Центрирование кнопки отправки формы на компьютере */
+@media (min-width: 600px) {
+    .container form > p:last-child {
+        text-align: center;
+    }
+
+    button[type="submit"] {
+        display: inline-block;
+    }
+}
+
+
+/* =========================================
+   ГЛАВНАЯ СТРАНИЦА
+========================================= */
+
+.home-hero {
+    background: linear-gradient(120deg, #17243a, #294c75);
+    color: #fff;
+    padding: 75px 45px;
+    border-radius: 16px;
+    margin: 30px 0 45px;
+}
+
+.home-hero-content {
+    max-width: 650px;
+}
+
+.home-label {
+    color: #9dc5ff;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.home-hero h1 {
+    font-size: 38px;
+    line-height: 1.2;
+    margin: 18px 0;
+}
+
+.home-hero p {
+    color: #dce5f1;
+    font-size: 17px;
+    line-height: 1.7;
+    margin-bottom: 28px;
+}
+
+.home-button {
+    display: inline-block;
+    background: #fff;
+    color: #17243a;
+    padding: 14px 25px;
+    border-radius: 8px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.home-button:hover {
+    background: #e5edfa;
+    transform: translateY(-2px);
+}
+
+.home-categories,
+.home-advantages {
+    margin: 45px 0;
+}
+
+.home-categories h2,
+.home-advantages h2 {
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+.home-subtitle {
+    color: #737d8c;
+    margin-bottom: 25px;
+}
+
+.home-category-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.home-category-card {
+    display: block;
+    padding: 24px 18px;
+    background: #fff;
+    border: 1px solid #e1e5ec;
+    border-radius: 12px;
+    text-decoration: none;
+    color: inherit;
+    transition: 0.2s;
+}
+
+.home-category-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+}
+
+.category-icon {
+    font-size: 35px;
+}
+
+.home-category-card h3 {
+    margin: 14px 0 8px;
+}
+
+.home-category-card p {
+    color: #737d8c;
+    font-size: 14px;
+}
+
+.home-advantages-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.home-advantage {
+    padding: 22px;
+    background: #f3f6fa;
+    border-radius: 12px;
+}
+
+.home-advantage h3 {
+    margin-bottom: 10px;
+}
+
+.home-advantage p {
+    color: #737d8c;
+    line-height: 1.6;
+}
+
+/* Адаптация для телефонов */
+
+@media (max-width: 700px) {
+    .home-hero {
+        padding: 40px 22px;
+        margin-top: 20px;
+    }
+
+    .home-hero h1 {
+        font-size: 29px;
+    }
+
+    .home-hero p {
+        font-size: 15px;
+    }
+
+    .home-category-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .home-category-card {
+        padding: 18px 13px;
+    }
+
+    .home-advantages-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 380px) {
+    .home-category-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* ===== Шапка сайта ===== */
+.site-header {
+    background: var(--color-primary);
+    color: #fff;
+}
+
+.header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+.logo {
+    color: #fff;
+    font-size: 1.25rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.menu-toggle {
+    background: none;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    color: #fff;
+    font-size: 1.25rem;
+    padding: 4px 10px;
+    border-radius: var(--radius);
+    cursor: pointer;
+}
+
+.main-nav {
+    display: none;
+    width: 100%;
+}
+
+.main-nav.open {
+    display: block;
+}
+
+.main-nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.main-nav li {
+    padding: 8px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.main-nav a {
+    color: #fff;
+    text-decoration: none;
+    display: block;
+}
+
+.main-nav a:hover,
+.main-nav a:focus-visible {
+    color: var(--color-accent);
+}
+
+.main-nav .account .user-name {
+    opacity: 0.8;
+}
+
+.site-footer {
+    background: #e7ebf3;
+    margin-top: 32px;
+    padding: 16px 0;
+    text-align: center;
+    font-size: 14px;
+}
+
+/* Планшет и компьютер: меню в строку */
+@media (min-width: 900px) {
+    .menu-toggle {
+        display: none;
+    }
+
+    .main-nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: auto;
+        flex: 1;
+        margin-left: 32px;
+    }
+
+    .main-nav ul {
+        display: flex;
+        gap: 20px;
+    }
+
+    .main-nav li {
+        border: none;
+        padding: 0;
+    }
+
+    .main-nav .account {
+        margin-left: auto;
+    }
+}
+
+/* ===== Каталог ===== */
+.container form.filter-form {
+    background: none;
+    padding: 0;
+    box-shadow: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.filter-form select,
+.filter-form input[type="text"] {
+    flex: 1 1 180px;
+    max-width: none;
+    padding: 8px 10px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    font-size: 16px;
+    background: #fff;
+}
+
+.filter-form button {
+    padding: 8px 18px;
+    background: var(--color-primary);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius);
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+}
+
+.product-card {
+    background: #fff;
+    border-radius: var(--radius);
+    padding: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    display: flex;
+    flex-direction: column;
+}
+
+.product-card img,
+.product-card .no-img {
+    width: 100%;
+    height: 160px;
+    object-fit: contain;
+    background: #eef2f8;
+    border-radius: var(--radius);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #888;
+}
+
+.product-title {
+    font-size: 1.05rem;
+    margin: 10px 0 6px;
+}
+
+.product-title a {
+    color: var(--color-primary);
+    text-decoration: none;
+}
+
+.product-title a:hover {
+    color: var(--color-accent);
+}
+
+.product-card .meta {
+    font-size: 14px;
+    color: #666;
+    margin: 0 0 4px;
+}
+
+.product-card .price {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    margin: auto 0 4px;
+}
+
+.product-card .stock {
+    font-size: 14px;
+    margin: 0;
+}
+
+@media (min-width: 600px) {
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 900px) {
+    .product-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* ===== Карточка товара ===== */
+.product-detail {
+    display: grid;
+    gap: 24px;
+}
+
+.detail-img,
+.detail-noimg {
+    width: 100%;
+    height: 320px;
+    object-fit: contain;
+    background: #fff;
+    border-radius: var(--radius);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.detail-noimg {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #888;
+}
+
+.product-info .meta {
+    font-size: 14px;
+    color: #666;
+    margin: 0 0 4px;
+}
+
+.product-info .price {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    margin: 16px 0 8px;
+}
+
+.product-info .stock {
+    margin: 0 0 16px;
+}
+
+.product-info .description {
+    line-height: 1.6;
+    margin: 16px 0;
+}
+
+.add-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: flex-end;
+    background: #fff;
+    padding: 16px;
+    border-radius: var(--radius);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.add-form label {
+    font-weight: 600;
+}
+
+.add-form input[type="number"] {
+    display: block;
+    width: 100px;
+    margin-top: 4px;
+    padding: 10px 12px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    font-size: 16px;
+}
+
+.add-form input[type="number"]:focus {
+    outline: none;
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px rgba(45, 125, 210, 0.2);
+}
+
+.add-form button {
+    padding: 10px 24px;
+    background: var(--color-primary);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius);
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.add-form button:hover {
+    background: var(--color-accent);
+}
+
+@media (min-width: 900px) {
+    .product-detail {
+        grid-template-columns: 1fr 1fr;
+        align-items: start;
+    }
+}
+
+/* ===== Корзина ===== */
+.row-issue td {
+    background: #fff4f4;
+}
+
+.qty-form {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    margin: 0;
+}
+
+.qty-form input[type="number"] {
+    width: 72px;
+    padding: 6px 8px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    font-size: 16px;
+}
+
+.btn-small,
+.btn-danger,
+.btn-checkout {
+    border: none;
+    border-radius: var(--radius);
+    cursor: pointer;
+    font-size: 14px;
+    padding: 6px 12px;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-small {
+    background: var(--color-primary);
+    color: #fff;
+}
+
+.btn-danger {
+    background: #fff;
+    color: var(--color-error);
+    border: 1px solid var(--color-error);
+}
+
+.btn-danger:hover {
+    background: var(--color-error);
+    color: #fff;
+}
+
+.cart-summary {
+    width: 200px;
+    max-width: 100%;
+    box-sizing: border-box;
+    margin-top: 16px;
+    background: #fff;
+    padding: 16px;
+    border-radius: var(--radius);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.cart-total {
+    font-size: 1.25rem;
+    margin: 0 0 12px;
+}
+
+.btn-checkout {
+    background: var(--color-accent);
+    color: #fff;
+    padding: 12px 24px;
+    font-size: 16px;
+}
+
+.btn-checkout:hover {
+    background: var(--color-primary);
+}
+
+@media (min-width: 900px) {
+    .cart-summary {
+        max-width: 420px;
+        margin-left: auto;
+    }
+}
+/* ===== Корзина: без лишней прокрутки ===== */
+
+/* На компьютере таблица занимает ровно ширину контейнера, без минимальной ширины */
+.table-wrap table {
+    min-width: 0;
+    width: 100%;
+}
+
+/* Фиксированные ширины убираем, колонки подстраиваются под содержимое */
+.table-wrap th:nth-child(1),
+.table-wrap td:nth-child(1),
+.table-wrap th:nth-child(3),
+.table-wrap td:nth-child(3),
+.table-wrap th:nth-child(5),
+.table-wrap td:nth-child(5) {
+    width: auto;
+}
+
+/* Название может переноситься, чтобы таблица не распирала блок */
+.table-wrap td:nth-child(1) {
+    white-space: normal;
+    word-break: break-word;
+}
+
+/* Колонка количества и удаления не растягивается */
+.table-wrap td:nth-child(3),
+.table-wrap td:nth-child(5),
+.table-wrap th:nth-child(3),
+.table-wrap th:nth-child(5) {
+    white-space: nowrap;
+}
+
+/* Телефон: компактная таблица без принудительной ширины */
+@media (max-width: 720px) {
+    .table-wrap table {
+        min-width: 0;
+    }
+
+    .table-wrap th,
+    .table-wrap td {
+        padding: 10px 8px;
+        font-size: 14px;
+    }
+
+    .qty-form {
+        gap: 6px;
+    }
+
+    .qty-form input[type="number"] {
+        width: 64px;
+        padding: 0 6px;
+    }
+
+    .qty-form .btn-small,
+    .table-wrap .btn-danger {
+        padding: 0 10px;
+        font-size: 13px;
+    }
+}
+
+/* ==========================================================
+   КОРЗИНА: исправление ширины кнопок и адаптив
+   Вставить в самый конец public/css/style.css
+   ========================================================== */
+
+/* ---------- Кнопки: сброс min-width из общих правил ---------- */
+
+.table-wrap .btn-small,
+.table-wrap .btn-danger {
+    min-width: 0;
+    max-width: none;
+    width: auto;
+    flex: 0 0 auto;
+}
+
+/* ---------- Компьютер: таблица без лишней ширины ---------- */
+
+@media (min-width: 600px) {
+    .table-wrap table {
+        min-width: 0;
+    }
+}
+
+/* ---------- Телефон: строки превращаются в карточки ---------- */
+
+@media (max-width: 599px) {
+
+    /* Таблица не прокручивается, всё помещается по ширине */
+    .table-wrap {
+        overflow-x: visible;
+    }
+
+    .table-wrap table,
+    .table-wrap tbody {
+        display: block;
+        width: 100%;
+        border: none;
+        background: none;
+        overflow: visible;
+    }
+
+    /* Заголовки таблицы скрываем: подписи берутся из data-колонок */
+    .table-wrap thead {
+        display: none;
+    }
+
+    /* Каждая строка товара — отдельная карточка */
+    .table-wrap tbody tr {
+        display: block;
+        background: #fff;
+        border: 1px solid #e1e5ec;
+        border-radius: var(--radius);
+        padding: 12px 14px;
+        margin-bottom: 12px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+    }
+
+    .table-wrap tbody tr:hover td {
+        background: none;
+    }
+
+    .table-wrap tbody tr.row-issue {
+        background: #fff4f4;
+        border-color: #f2b8b5;
+    }
+
+    .table-wrap tbody tr.row-issue td {
+        background: none;
+    }
+
+    /* Ячейки внутри карточки: подпись слева, значение справа */
+    .table-wrap td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        border: none;
+        padding: 6px 0;
+        text-align: right;
+        white-space: normal;
+        font-size: 14px;
+    }
+
+    .table-wrap td::before {
+        content: attr(data-label);
+        color: #666;
+        font-weight: 600;
+        text-align: left;
+    }
+
+    /* Название товара — на всю ширину, без подписи */
+    .table-wrap td:nth-child(1) {
+        display: block;
+        text-align: left;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #eef1f6;
+        margin-bottom: 4px;
+        font-size: 15px;
+    }
+
+    .table-wrap td:nth-child(1)::before {
+        content: none;
+    }
+
+    /* Подписи колонок задаём через CSS */
+    .table-wrap td:nth-child(2)::before { content: "Цена"; }
+    .table-wrap td:nth-child(3)::before { content: "Количество"; }
+    .table-wrap td:nth-child(4)::before { content: "Сумма"; }
+
+    /* Кнопка удаления — отдельной строкой внизу карточки */
+    .table-wrap td:nth-child(5) {
+        justify-content: flex-end;
+        padding-top: 10px;
+        margin-top: 4px;
+        border-top: 1px solid #eef1f6;
+    }
+
+    .table-wrap td:nth-child(5)::before {
+        content: none;
+    }
+
+    /* Поле количества и кнопка в одну строку */
+    .qty-form {
+        justify-content: flex-end;
+        gap: 6px;
+    }
+
+    .qty-form input[type="number"] {
+        width: 60px;
+        height: 36px;
+        padding: 0 4px;
+    }
+
+    .table-wrap .btn-small,
+    .table-wrap .btn-danger {
+        height: 36px;
+        padding: 0 12px;
+        font-size: 13px;
+    }
+
+    .cart-summary {
+        padding: 16px;
+    }
+}
+
+.cart-summary {
+    text-align: center;
+}
+
+.cart-summary .btn-checkout {
+    display: inline-block;
+    margin: 0 auto;
+}
+
+@media (max-width: 900px) {
+    .cart-summary {
+        width: 100%;
+        max-width: 100%;
+    }
+}
+
+
+.checkout-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin: 30px 0;
+}
+
+.checkout-info,
+.checkout-summary,
+.order-success {
+    background: #fff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.06);
+}
+
+.checkout-info textarea {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 10px 0 20px;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font: inherit;
+}
+
+.checkout-item {
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.checkout-item p {
+    margin: 5px 0;
+}
+
+.order-success {
+    max-width: 650px;
+    margin: 35px auto;
+}
+
+@media (max-width: 700px) {
+    .checkout-container {
+        grid-template-columns: 1fr;
+    }
+}

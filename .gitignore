@@ -1,0 +1,26 @@
+
+# Local configuration
+/config.local.php
+/.osp/
+
+# IDE
+/.idea/
+/.vscode/
+
+# Operating system
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs and temporary files
+*.log
+*.tmp
+/tmp/
+/temp/
+
+# Database exports
+/sql/*.sql
+/lib/config.php
+/public/test_db.php
+/public/test_header.php
+/public/test_success.php
